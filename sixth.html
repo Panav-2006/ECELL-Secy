@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event Cards Carousel</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <!-- <style>
+   
+  </style> -->
+  </head>
+  <body>
+    <div class="header">
+      <h1>Event Gallery for ECELL IITK</h1>
+      <p class="subtitle">
+       I am thinking that this section will look good under the Heads section in the main ecell website.
+      </p>
+    </div>
+
+    <div class="carousel-container">
+      <div class="carousel">
+        <!-- Event 1 -->
+        <div class="card" data-index="0">
+          <div class="card-inner">
+            <div class="card-face card-front">
+              <img
+                src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                alt="Music Festival"
+                class="event-image"
+              />
+            </div>
+            <div class="card-face card-back">
+              <div class="event-details">
+                <h2 class="event-title">Summer Music Festival</h2>
+                <p class="event-description">
+                  Join us for the biggest music event of the year featuring top
+                  artists from around the world. Food, drinks, and amazing
+                  vibes!
+                </p>
+                <p class="event-date">June 15-17, 2024 • Central Park</p>
+                <button class="view-details-btn">Get Tickets</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event 2 -->
+        <div class="card" data-index="1">
+          <div class="card-inner">
+            <div class="card-face card-front">
+              <img
+                src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                alt="Conference"
+                class="event-image"
+              />
+            </div>
+            <div class="card-face card-back">
+              <div class="event-details">
+                <h2 class="event-title">Tech Innovation Conference</h2>
+                <p class="event-description">
+                  Explore the future of technology with industry leaders.
+                  Workshops, networking, and cutting-edge exhibitions.
+                </p>
+                <p class="event-date">July 22-24, 2024 • Convention Center</p>
+                <button class="view-details-btn">Register Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event 3 -->
+        <div class="card" data-index="2">
+          <div class="card-inner">
+            <div class="card-face card-front">
+              <img
+                src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                alt="Food Festival"
+                class="event-image"
+              />
+            </div>
+            <div class="card-face card-back">
+              <div class="event-details">
+                <h2 class="event-title">Food & Wine Festival</h2>
+                <p class="event-description">
+                  Taste exquisite dishes from award-winning chefs and sample
+                  fine wines from renowned vineyards around the world.
+                </p>
+                <p class="event-date">August 5-7, 2024 • Waterfront Plaza</p>
+                <button class="view-details-btn">Book Experience</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event 4 -->
+        <div class="card" data-index="3">
+          <div class="card-inner">
+            <div class="card-face card-front">
+              <img
+                src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1169&q=80"
+                alt="Art Exhibition"
+                class="event-image"
+              />
+            </div>
+            <div class="card-face card-back">
+              <div class="event-details">
+                <h2 class="event-title">Modern Art Exhibition</h2>
+                <p class="event-description">
+                  Experience groundbreaking contemporary art from emerging and
+                  established artists in a stunning gallery setting.
+                </p>
+                <p class="event-date">
+                  September 12-30, 2024 • City Art Gallery
+                </p>
+                <button class="view-details-btn">View Collection</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event 5 -->
+        <div class="card" data-index="4">
+          <div class="card-inner">
+            <div class="card-face card-front">
+              <img
+                src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                alt="Marathon"
+                class="event-image"
+              />
+            </div>
+            <div class="card-face card-back">
+              <div class="event-details">
+                <h2 class="event-title">City Marathon</h2>
+                <p class="event-description">
+                  Join thousands of runners in this annual charity marathon
+                  through the city's most scenic routes. All fitness levels
+                  welcome!
+                </p>
+                <p class="event-date">October 8, 2024 • Downtown Start Line</p>
+                <button class="view-details-btn">Register to Run</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="carousel-nav">
+      <button class="nav-btn" id="prev-btn">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+
+      <div class="nav-dots">
+        <div class="dot" data-index="0"></div>
+        <div class="dot" data-index="1"></div>
+        <div class="dot" data-index="2"></div>
+        <div class="dot" data-index="3"></div>
+        <div class="dot" data-index="4"></div>
+      </div>
+
+      <button class="nav-btn" id="next-btn">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+    </div>
+
+    <div class="instructions">
+      <p>
+        Click on any event card to flip it and see details.This is for to give the details for the event shown in the card-back
+      </p>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
