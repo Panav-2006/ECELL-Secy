@@ -1,418 +1,569 @@
- * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
 
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  /* background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d); */
+  background-color: #e6a42a;
+  padding: 40px 20px;
+  color: #333;
+  overflow-x: hidden;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+  max-width: 800px;
+}
+
+h1 {
+  color: white;
+  font-size: 3rem;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+  margin-bottom: 15px;
+}
+
+.subtitle {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.2rem;
+  font-weight: 300;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.carousel-container {
+  position: relative;
+  width: 100%;
+  max-width: 1400px;
+  height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1500px;
+  margin-bottom: 30px;
+}
+
+.carousel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+.card {
+  position: absolute;
+  width: 500px; /* Wider for landscape orientation */
+  height: 280px; /* Shorter for landscape orientation */
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  transform-style: preserve-3d;
+  transition: all 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+  cursor: pointer;
+  backface-visibility: hidden;
+  will-change: transform, opacity, filter;
+  overflow: hidden;
+}
+/* Hover effect on the card */
+.card:hover {
+  box-shadow: 0 0 20px 8px rgba(255, 0, 0, 0.9);
+  
+}
+
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+.card-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 15px;
+  display: flex;
+  overflow: hidden;
+}
+
+.card-front {
+  background: #000;
+  flex-direction: column;
+}
+
+.card-back {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  transform: rotateY(180deg);
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.event-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: all 0.5s ease;
+}
+
+.card:hover .event-image {
+  transform: scale(1.05);
+}
+
+.event-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  text-align: center;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.event-description {
+  text-align: center;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  color: rgba(255, 255, 255, 0.9);
+  padding: 0 20px;
+}
+
+.event-date {
+  text-align: center;
+  font-size: 18px;
+  color: #ffdd59;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.event-details {
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.view-details-btn {
+  padding: 12px 30px;
+  background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.view-details-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Card states */
+.card-center {
+  transform: translateX(0) rotateY(0) scale(1.05);
+  opacity: 1;
+  filter: blur(0);
+  z-index: 5;
+}
+.card-left {
+  transform: translateX(-280px) rotateY(25deg) scale(0.95);
+  opacity: 0.8;
+  filter: blur(1px);
+  z-index: 4;
+}
+.card-right {
+  transform: translateX(280px) rotateY(-25deg) scale(0.95);
+  opacity: 0.8;
+  filter: blur(1px);
+  z-index: 4;
+}
+.card-far-left {
+  transform: translateX(-560px) rotateY(35deg) scale(0.85);
+  opacity: 0.6;
+  filter: blur(2px);
+  z-index: 3;
+}
+.card-far-right {
+  transform: translateX(560px) rotateY(-35deg) scale(0.85);
+  opacity: 0.6;
+  filter: blur(2px);
+  z-index: 3;
+}
+
+/* Navigation */
+.carousel-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 30px;
+  gap: 20px;
+}
+
+.nav-btn {
+  width: 60px;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  font-size: 24px;
+}
+
+.nav-btn:hover {
+  background: rgba(255, 255, 255, 0.4);
+  transform: scale(1.1);
+}
+
+.nav-dots {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.dot {
+  width: 16px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.dot.active {
+  background: white;
+  transform: scale(1.4);
+}
+
+/* Instructions */
+.instructions {
+  color: white;
+  text-align: center;
+  margin-top: 40px;
+  max-width: 600px;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 15px 20px;
+  border-radius: 10px;
+}
+
+/* Responsive design */
+@media (max-width: 1200px) {
+  .card {
+    width: 450px;
+    height: 250px;
+  }
+
+  .card-far-left {
+    transform: translateX(-500px) rotateY(35deg) scale(0.85);
+  }
+  .card-far-right {
+    transform: translateX(500px) rotateY(-35deg) scale(0.85);
+  }
+}
+
+@media (max-width: 1000px) {
+  .carousel-container {
+    height: 350px;
+  }
+
+  .card {
+    width: 400px;
+    height: 225px;
+  }
+
+  .card-left {
+    transform: translateX(-220px) rotateY(25deg) scale(0.95);
+  }
+
+  .card-right {
+    transform: translateX(220px) rotateY(-25deg) scale(0.95);
+  }
+
+  .card-far-left {
+    transform: translateX(-420px) rotateY(35deg) scale(0.85);
+  }
+
+  .card-far-right {
+    transform: translateX(420px) rotateY(-35deg) scale(0.85);
+  }
+
+  .event-title {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 800px) {
+  h1 {
+    font-size: 2.5rem;
+  }
+
+  .carousel-container {
+    height: 320px;
+  }
+
+  .card {
+    width: 350px;
+    height: 200px;
+  }
+
+  .card-left {
+    transform: translateX(-190px) rotateY(25deg) scale(0.95);
+  }
+
+  .card-right {
+    transform: translateX(190px) rotateY(-25deg) scale(0.95);
+  }
+
+  .card-far-left {
+    transform: translateX(-360px) rotateY(35deg) scale(0.85);
+  }
+
+  .card-far-right {
+    transform: translateX(360px) rotateY(-35deg) scale(0.85);
+  }
+
+  .event-title {
+    font-size: 22px;
+  }
+
+  .event-description {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .carousel-container {
+    height: 280px;
+    perspective: 1000px;
+  }
+
+  .card {
+    width: 300px;
+    height: 170px;
+  }
+
+  .card-left {
+    transform: translateX(-160px) rotateY(25deg) scale(0.95);
+  }
+
+  .card-right {
+    transform: translateX(160px) rotateY(-25deg) scale(0.95);
+  }
+
+  .card-far-left {
+    transform: translateX(-300px) rotateY(35deg) scale(0.85);
+  }
+
+  .card-far-right {
+    transform: translateX(300px) rotateY(-35deg) scale(0.85);
+  }
+
+  .event-details {
+    padding: 20px;
+  }
+
+  .event-title {
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+
+  .event-description {
+    font-size: 13px;
+    margin-bottom: 15px;
+  }
+
+  .event-date {
+    font-size: 16px;
+    margin-bottom: 15px;
+  }
+
+  .view-details-btn {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+
+  .nav-btn {
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+  }
+
+  @media (max-width: 480px) {
     body {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      /* background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d); */
-      background-color: #e6a42a;
-      padding: 40px 20px;
-      color: #333;
-      overflow-x: hidden;
-    }
-
-    .header {
-      text-align: center;
-      margin-bottom: 40px;
-      max-width: 800px;
+      padding: 20px 10px;
     }
 
     h1 {
-      color: white;
-      font-size: 3rem;
-      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
-      margin-bottom: 15px;
+      font-size: 1.8rem;
     }
 
     .subtitle {
-      color: rgba(255, 255, 255, 0.9);
-      font-size: 1.2rem;
-      font-weight: 300;
-      max-width: 600px;
-      margin: 0 auto;
+      font-size: 0.95rem;
     }
 
     .carousel-container {
-      position: relative;
-      width: 100%;
-      max-width: 1400px;
-      height: 400px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      perspective: 1500px;
-      margin-bottom: 30px;
-    }
-
-    .carousel {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      transform-style: preserve-3d;
-      transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+      height: 240px;
+      perspective: 800px;
     }
 
     .card {
-      position: absolute;
-      width: 500px; /* Wider for landscape orientation */
-      height: 280px; /* Shorter for landscape orientation */
-      background: white;
-      border-radius: 15px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-      transform-style: preserve-3d;
-      transition: all 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
-      cursor: pointer;
-      backface-visibility: hidden;
-      will-change: transform, opacity, filter;
-      overflow: hidden;
+      width: 260px;
+      height: 150px;
     }
 
-    .card-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      transform-style: preserve-3d;
-      transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+    .card-left {
+      transform: translateX(-140px) rotateY(25deg) scale(0.9);
     }
 
-    .card-face {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      backface-visibility: hidden;
-      border-radius: 15px;
-      display: flex;
-      overflow: hidden;
+    .card-right {
+      transform: translateX(140px) rotateY(-25deg) scale(0.9);
     }
 
-    .card-front {
-      background: #000;
-      flex-direction: column;
+    .card-far-left {
+      transform: translateX(-260px) rotateY(35deg) scale(0.8);
     }
 
-    .card-back {
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      color: white;
-      transform: rotateY(180deg);
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .card.flipped .card-inner {
-      transform: rotateY(180deg);
-    }
-
-    .event-image {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: all 0.5s ease;
-    }
-
-    .card:hover .event-image {
-      transform: scale(1.05);
-    }
-
-    .event-title {
-      font-size: 28px;
-      font-weight: 700;
-      margin-bottom: 15px;
-      text-align: center;
-      color: white;
-      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-    }
-
-    .event-description {
-      text-align: center;
-      line-height: 1.6;
-      margin-bottom: 20px;
-      color: rgba(255, 255, 255, 0.9);
-      padding: 0 20px;
-    }
-
-    .event-date {
-      text-align: center;
-      font-size: 18px;
-      color: #ffdd59;
-      margin-bottom: 20px;
-      font-weight: 600;
+    .card-far-right {
+      transform: translateX(260px) rotateY(-35deg) scale(0.8);
     }
 
     .event-details {
-      padding: 30px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
+      padding: 15px;
+    }
+
+    .event-title {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .event-description {
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .event-date {
+      font-size: 14px;
+      margin-bottom: 10px;
     }
 
     .view-details-btn {
-      padding: 12px 30px;
-      background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
-      color: white;
-      border: none;
-      border-radius: 50px;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-      transition: all 0.3s ease;
-      margin-top: 10px;
-    }
-
-    .view-details-btn:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-    }
-
-    /* Card states */
-    .card-center {
-      transform: translateX(0) rotateY(0) scale(1.05);
-      opacity: 1;
-      filter: blur(0);
-      z-index: 5;
-    }
-    .card-left {
-      transform: translateX(-280px) rotateY(25deg) scale(0.95);
-      opacity: 0.8;
-      filter: blur(1px);
-      z-index: 4;
-    }
-    .card-right {
-      transform: translateX(280px) rotateY(-25deg) scale(0.95);
-      opacity: 0.8;
-      filter: blur(1px);
-      z-index: 4;
-    }
-    .card-far-left {
-      transform: translateX(-560px) rotateY(35deg) scale(0.85);
-      opacity: 0.6;
-      filter: blur(2px);
-      z-index: 3;
-    }
-    .card-far-right {
-      transform: translateX(560px) rotateY(-35deg) scale(0.85);
-      opacity: 0.6;
-      filter: blur(2px);
-      z-index: 3;
-    }
-
-    /* Navigation */
-    .carousel-nav {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin-top: 30px;
-      gap: 20px;
+      padding: 8px 16px;
+      font-size: 12px;
     }
 
     .nav-btn {
-      width: 60px;
-      height: 60px;
-      background: rgba(255, 255, 255, 0.2);
-      border-radius: 50%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      border: 2px solid rgba(255, 255, 255, 0.3);
-      color: white;
-      font-size: 24px;
-    }
-
-    .nav-btn:hover {
-      background: rgba(255, 255, 255, 0.4);
-      transform: scale(1.1);
-    }
-
-    .nav-dots {
-      display: flex;
-      justify-content: center;
-      gap: 15px;
+      width: 45px;
+      height: 45px;
+      font-size: 18px;
     }
 
     .dot {
-      width: 16px;
-      height: 16px;
-      background: rgba(255, 255, 255, 0.5);
-      border-radius: 50%;
-      cursor: pointer;
-      transition: all 0.3s ease;
+      width: 12px;
+      height: 12px;
     }
 
-    .dot.active {
-      background: white;
-      transform: scale(1.4);
-    }
-
-    /* Instructions */
     .instructions {
-      color: white;
-      text-align: center;
-      margin-top: 40px;
-      max-width: 600px;
-      background: rgba(0, 0, 0, 0.2);
-      padding: 15px 20px;
-      border-radius: 10px;
+      font-size: 0.9rem;
+      padding: 10px;
+    }
+  }
+
+  /* Tablet Design */
+  @media (max-width: 1024px) and (min-width: 600px) {
+    .carousel-container {
+      height: 300px; /* Slightly smaller height for tablets */
     }
 
-    /* Responsive design */
-    @media (max-width: 1200px) {
-      .card {
-        width: 450px;
-        height: 250px;
-      }
-      
-      .card-far-left {
-        transform: translateX(-500px) rotateY(35deg) scale(0.85);
-      }
-      .card-far-right {
-        transform: translateX(500px) rotateY(-35deg) scale(0.85);
-      }
+    .card {
+      width: 380px;
+      height: 220px;
     }
 
-    @media (max-width: 1000px) {
-      .carousel-container {
-        height: 350px;
-      }
-      
-      .card {
-        width: 400px;
-        height: 225px;
-      }
-      
-      .card-left {
-        transform: translateX(-220px) rotateY(25deg) scale(0.95);
-      }
-      
-      .card-right {
-        transform: translateX(220px) rotateY(-25deg) scale(0.95);
-      }
-      
-      .card-far-left {
-        transform: translateX(-420px) rotateY(35deg) scale(0.85);
-      }
-      
-      .card-far-right {
-        transform: translateX(420px) rotateY(-35deg) scale(0.85);
-      }
-      
-      .event-title {
-        font-size: 24px;
-      }
+    .card-left {
+      transform: translateX(-200px) rotateY(25deg) scale(0.95);
     }
 
-    @media (max-width: 800px) {
-      h1 {
-        font-size: 2.5rem;
-      }
-      
-      .carousel-container {
-        height: 320px;
-      }
-      
-      .card {
-        width: 350px;
-        height: 200px;
-      }
-      
-      .card-left {
-        transform: translateX(-190px) rotateY(25deg) scale(0.95);
-      }
-      
-      .card-right {
-        transform: translateX(190px) rotateY(-25deg) scale(0.95);
-      }
-      
-      .card-far-left {
-        transform: translateX(-360px) rotateY(35deg) scale(0.85);
-      }
-      
-      .card-far-right {
-        transform: translateX(360px) rotateY(-35deg) scale(0.85);
-      }
-      
-      .event-title {
-        font-size: 22px;
-      }
-      
-      .event-description {
-        font-size: 14px;
-      }
+    .card-right {
+      transform: translateX(200px) rotateY(-25deg) scale(0.95);
     }
 
-    @media (max-width: 600px) {
-      h1 {
-        font-size: 2rem;
-      }
-      
-      .subtitle {
-        font-size: 1rem;
-      }
-      
-      .carousel-container {
-        height: 280px;
-        perspective: 1000px;
-      }
-      
-      .card {
-        width: 300px;
-        height: 170px;
-      }
-      
-      .card-left {
-        transform: translateX(-160px) rotateY(25deg) scale(0.95);
-      }
-      
-      .card-right {
-        transform: translateX(160px) rotateY(-25deg) scale(0.95);
-      }
-      
-      .card-far-left {
-        transform: translateX(-300px) rotateY(35deg) scale(0.85);
-      }
-      
-      .card-far-right {
-        transform: translateX(300px) rotateY(-35deg) scale(0.85);
-      }
-      
-      .event-details {
-        padding: 20px;
-      }
-      
-      .event-title {
-        font-size: 20px;
-        margin-bottom: 10px;
-      }
-      
-      .event-description {
-        font-size: 13px;
-        margin-bottom: 15px;
-      }
-      
-      .event-date {
-        font-size: 16px;
-        margin-bottom: 15px;
-      }
-      
-      .view-details-btn {
-        padding: 10px 20px;
-        font-size: 14px;
-      }
-      
-      .nav-btn {
-        width: 50px;
-        height: 50px;
-        font-size: 20px;
-      }
+    .card-far-left {
+      transform: translateX(-420px) rotateY(35deg) scale(0.85);
     }
+
+    .card-far-right {
+      transform: translateX(420px) rotateY(-35deg) scale(0.85);
+    }
+
+    .event-title {
+      font-size: 24px;
+    }
+
+    .event-description {
+      font-size: 16px;
+    }
+
+    .event-date {
+      font-size: 18px;
+    }
+
+    .view-details-btn {
+      padding: 10px 25px;
+      font-size: 16px;
+    }
+
+    .nav-btn {
+      width: 55px;
+      height: 55px;
+      font-size: 22px;
+    }
+
+    .nav-dots {
+      gap: 12px;
+    }
+
+    .dot {
+      width: 14px;
+      height: 14px;
+    }
+
+    .instructions {
+      font-size: 1rem;
+      padding: 12px;
+    }
+  }
+}
